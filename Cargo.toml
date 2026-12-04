@@ -1,0 +1,43 @@
+[package]
+name = "laravel-geocoder"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+license = "MIT"
+authors = ["Özkan Özcan"]
+description = "OzSuite: Geocoding and reverse geocoding for Laravel Rust with chained providers (Google Maps, Nominatim, Mapbox, OpenCage, HERE, Bing Maps, GeoPlugin), caching and GeoJSON, WKT, WKB, GPX and KML dumpers"
+repository = "https://github.com/ozkanozcan/laravel-geocoder-rust"
+documentation = "https://docs.rs/laravel-geocoder"
+readme = "README.md"
+keywords = ["laravel", "geocoder", "geocoding", "geojson", "ozsuite"]
+categories = ["web-programming", "api-bindings"]
+include = ["src/**", "examples/**", "tests/**", "Cargo.toml", "README.md", "CHANGELOG.md", "LICENSE", "NOTICE"]
+
+[features]
+default = ["laravel"]
+# The Laravel Rust integration: config section, service provider, framework cache adapter and the
+# `geocoder:geocode` and `geocoder:reverse` commands.
+laravel = ["dep:laravel-rust"]
+
+[dependencies]
+laravel-rust = { version = "0.1", default-features = false, optional = true }
+# Same HTTP and TLS stack as laravel-rust, so applications compile one copy of each.
+reqwest = { version = "0.13", default-features = false, features = ["json", "query", "rustls-no-provider"] }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+thiserror = "2"
+tokio = { version = "1", features = ["time"] }
+tracing = "0.1"
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "time"] }
+wiremock = "0.6"
+
+[[example]]
+name = "plain"
+
+[[example]]
+name = "app"
+required-features = ["laravel"]
